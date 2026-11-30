@@ -192,32 +192,52 @@
         return;
       }
 
-      navigator.serviceWorker.register('sw.js', { scope: './' }).then(function () {
+      var SW_VERSION = '4';
+      var SW_URL = 'sw.js?v=' + SW_VERSION;
+
+      function isCurrent(worker) {
+        return !!worker && worker.scriptURL.indexOf('v=' + SW_VERSION) !== -1;
+      }
+
+      function ok() {
+        ready('Профили готовы. Ставь подписанный, при необходимости — DNS.');
+      }
+
+      navigator.serviceWorker.register(SW_URL, {
+        scope: './',
+        updateViaCache: 'none'
+      }).then(function () {
         return navigator.serviceWorker.ready;
       }).then(function () {
-        if (navigator.serviceWorker.controller) {
-          ready('Подписанный профиль готов. Нажми «Установить подписанный профиль».');
+        if (isCurrent(navigator.serviceWorker.controller)) {
+          ok();
           return;
         }
 
-        var changed = false;
-        navigator.serviceWorker.addEventListener('controllerchange', function () {
-          changed = true;
-          ready('Подписанный профиль готов. Нажми «Установить подписанный профиль».');
-        }, { once: true });
-
-        // Safari sometimes needs one reload before the worker controls the page.
-        setTimeout(function () {
-          if (changed || navigator.serviceWorker.controller) return;
-          if (!sessionStorage.getItem('sw-reloaded')) {
-            sessionStorage.setItem('sw-reloaded', '1');
+        var reloaded = false;
+        function reloadOnce() {
+          if (reloaded || isCurrent(navigator.serviceWorker.controller)) return;
+          reloaded = true;
+          if (!sessionStorage.getItem('sw-reload-' + SW_VERSION)) {
+            sessionStorage.setItem('sw-reload-' + SW_VERSION, '1');
             location.reload();
           } else {
-            statusEl.textContent = 'Не удалось включить автоустановку. Скачай подписанный профиль и открой его в Файлах.';
+            statusEl.textContent = 'Не удалось включить автоустановку. Скачай профиль и открой его в Файлах.';
           }
-        }, 1200);
+        }
+
+        navigator.serviceWorker.addEventListener('controllerchange', function () {
+          if (isCurrent(navigator.serviceWorker.controller)) {
+            ok();
+          } else {
+            reloadOnce();
+          }
+        });
+
+        // Safari sometimes needs one reload before the new worker takes over.
+        setTimeout(reloadOnce, 1500);
       }).catch(function () {
-        statusEl.textContent = 'Автоустановка недоступна. Скачай подписанный профиль и открой его в Файлах.';
+        statusEl.textContent = 'Автоустановка недоступна. Скачай профиль и открой его в Файлах.';
       });
     })();
   </script>
