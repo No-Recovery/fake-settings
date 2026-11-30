@@ -1,6 +1,6 @@
 'use strict';
 
-const PROFILE = 'update-block.mobileconfig';
+const PROFILES = ['update-block.mobileconfig', 'dns-block.mobileconfig'];
 
 self.addEventListener('install', () => {
   self.skipWaiting();
@@ -14,7 +14,10 @@ self.addEventListener('fetch', (event) => {
   if (event.request.method !== 'GET') return;
 
   const url = new URL(event.request.url);
-  if (!url.pathname.endsWith('/' + PROFILE)) return;
+  const name = PROFILES.find(function (file) {
+    return url.pathname.endsWith('/' + file);
+  });
+  if (!name) return;
 
   event.respondWith((async () => {
     const response = await fetch(event.request, { cache: 'no-store' });
@@ -25,7 +28,7 @@ self.addEventListener('fetch', (event) => {
       status: 200,
       headers: {
         'Content-Type': 'application/x-apple-aspen-config',
-        'Content-Disposition': 'inline; filename="update-block.mobileconfig"',
+        'Content-Disposition': 'inline; filename="' + name + '"',
         'Cache-Control': 'no-store'
       }
     });
