@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>ConsentText</key>
+	<dict>
+		<key>default</key>
+		<string>Этот профиль отключает проверку обновлений iOS, чтобы убрать напоминание об обновлении беты. Он не стирает данные и не меняет пароль. Удалить профиль можно в любой момент: Настройки → Основные → VPN и управление устройством.</string>
+	</dict>
+	<key>PayloadContent</key>
+	<array>
+		<dict>
+			<key>PayloadType</key>
+			<string>com.apple.defaults.managed</string>
+			<key>PayloadIdentifier</key>
+			<string>com.no-recovery.updateblock.tvOSAssets</string>
+			<key>PayloadUUID</key>
+			<string>cf07808e-ebd7-5e87-9517-0ca19e6619d8</string>
+			<key>PayloadVersion</key>
+			<integer>1</integer>
+			<key>PayloadDisplayName</key>
+			<string>tvOS software update assets</string>
+			<key>PayloadDescription</key>
+			<string>Redirects software update checks to tvOS seed assets so iOS does not offer an iOS update.</string>
+			<key>PayloadOrganization</key>
+			<string>No-Recovery</string>
+			<key>PayloadContent</key>
+			<array>
+				<dict>
+					<key>DefaultsDomainName</key>
+					<string>.GlobalPreferences</string>
+					<key>DefaultsData</key>
+					<dict>
+						<key>SeedGroup</key>
+						<string>PublicBeta</string>
+					</dict>
+				</dict>
+				<dict>
+					<key>DefaultsDomainName</key>
+					<string>com.apple.seeding</string>
+					<key>DefaultsData</key>
+					<dict>
+						<key>SeedProgram</key>
+						<string>AppleSeed</string>
+					</dict>
+				</dict>
+				<dict>
+					<key>DefaultsDomainName</key>
+					<string>com.apple.MobileAsset</string>
+					<key>DefaultsData</key>
+					<dict>
+						<key>MobileAssetAssetAudience</key>
+						<string>0fded8f8-415e-4dd2-8924-02fd0fcd4f74</string>
+						<key>MobileAssetSUAllowOSVersionChange</key>
+						<false/>
+						<key>MobileAssetSUAllowSameVersionFullReplacement</key>
+						<false/>
+						<key>MobileAssetServerURL-com.apple.MobileAsset.MobileSoftwareUpdate.UpdateBrain</key>
+						<string>https://mesu.apple.com/assets/tvOS26DeveloperSeed</string>
+						<key>MobileAssetServerURL-com.apple.MobileAsset.RecoveryOSUpdate</key>
+						<string>https://mesu.apple.com/assets/tvOS26DeveloperSeed</string>
+						<key>MobileAssetServerURL-com.apple.MobileAsset.RecoveryOSUpdateBrain</key>
+						<string>https://mesu.apple.com/assets/tvOS26DeveloperSeed</string>
+						<key>MobileAssetServerURL-com.apple.MobileAsset.SoftwareUpdate</key>
+						<string>https://mesu.apple.com/assets/tvOS26DeveloperSeed</string>
+					</dict>
+				</dict>
+			</array>
+		</dict>
+		<dict>
+			<key>PayloadType</key>
+			<string>com.apple.applicationaccess</string>
+			<key>PayloadIdentifier</key>
+			<string>com.no-recovery.updateblock.restrictions</string>
+			<key>PayloadUUID</key>
+			<string>78215e8e-aa0c-51e9-8458-7abf5025d3cf</string>
+			<key>PayloadVersion</key>
+			<integer>1</integer>
+			<key>PayloadDisplayName</key>
+			<string>Software update restrictions</string>
+			<key>PayloadDescription</key>
+			<string>Disables software update installation where supported. This is an undocumented key and may be ignored on some versions.</string>
+			<key>PayloadOrganization</key>
+			<string>No-Recovery</string>
+			<key>allowSoftwareUpdate</key>
+			<false/>
+		</dict>
+	</array>
+	<key>PayloadDisplayName</key>
+	<string>Блокировка обновлений iOS</string>
+	<key>PayloadDescription</key>
+	<string>Убирает проверку обновлений iOS и напоминание об обновлении беты. Профиль можно удалить в любой момент.</string>
+	<key>PayloadIdentifier</key>
+	<string>com.no-recovery.updateblock</string>
+	<key>PayloadOrganization</key>
+	<string>No-Recovery</string>
+	<key>PayloadType</key>
+	<string>Configuration</string>
+	<key>PayloadUUID</key>
+	<string>0cd95191-faf6-5e0f-b28d-890856838e79</string>
+	<key>PayloadVersion</key>
+	<integer>1</integer>
+	<key>PayloadRemovalDisallowed</key>
+	<false/>
+	<key>PayloadRebootSuggested</key>
+	<true/>
+</dict>
+</plist>

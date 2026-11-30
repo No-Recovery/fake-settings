@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#0b0d12">
+  <title>Блокировка обновлений iOS</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #0b0d12;
+      --card: #141821;
+      --card2: #1b202b;
+      --text: #f2f4f8;
+      --muted: #9aa4b2;
+      --accent: #4f8cff;
+      --accent2: #6ea8ff;
+      --warn: #ffb020;
+      --line: #262c38;
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      padding: 24px 16px 48px;
+      background:
+        radial-gradient(1000px 500px at 50% -10%, #1b2a4a 0%, transparent 70%),
+        var(--bg);
+      color: var(--text);
+      font: 16px/1.55 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+    }
+    .wrap { max-width: 620px; margin: 0 auto; }
+    .badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 6px 10px; border-radius: 999px;
+      background: rgba(79, 140, 255, .12);
+      border: 1px solid rgba(79, 140, 255, .28);
+      color: var(--accent2); font-size: 13px; font-weight: 600;
+    }
+    h1 { font-size: 28px; line-height: 1.15; margin: 16px 0 10px; letter-spacing: -.02em; }
+    h2 { font-size: 19px; margin: 28px 0 10px; }
+    p { margin: 10px 0; color: var(--muted); }
+    .card {
+      background: linear-gradient(180deg, var(--card2), var(--card));
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 20px;
+      margin: 18px 0;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, .35);
+    }
+    .status {
+      display: flex; align-items: flex-start; gap: 10px;
+      font-size: 14px; color: var(--muted);
+      margin-bottom: 14px;
+    }
+    .dot {
+      width: 9px; height: 9px; border-radius: 50%;
+      background: var(--warn); margin-top: 6px; flex: 0 0 auto;
+      box-shadow: 0 0 0 4px rgba(255, 176, 32, .12);
+    }
+    .dot.ok { background: #32d583; box-shadow: 0 0 0 4px rgba(50, 213, 131, .12); }
+    .btn {
+      display: flex; align-items: center; justify-content: center;
+      width: 100%; min-height: 54px; padding: 14px 18px;
+      border-radius: 14px; border: 0;
+      background: linear-gradient(180deg, var(--accent2), var(--accent));
+      color: #fff; text-decoration: none;
+      font-size: 17px; font-weight: 700;
+      box-shadow: 0 10px 30px rgba(79, 140, 255, .28);
+    }
+    .btn:active { transform: translateY(1px); }
+    .btn.secondary {
+      margin-top: 10px;
+      background: transparent; color: var(--accent2);
+      border: 1px solid rgba(79, 140, 255, .35);
+      box-shadow: none; font-size: 15px; font-weight: 600;
+      min-height: 46px;
+    }
+    ol, ul { margin: 10px 0; padding-left: 22px; color: var(--muted); }
+    li { margin: 8px 0; }
+    code {
+      background: #0e1118; border: 1px solid var(--line);
+      border-radius: 6px; padding: 1px 6px; font-size: .92em; color: #d7deea;
+    }
+    .warn {
+      border-left: 3px solid var(--warn);
+      background: rgba(255, 176, 32, .07);
+      padding: 12px 14px; border-radius: 0 10px 10px 0;
+      color: #e8d8b5; font-size: 14px;
+    }
+    .small { font-size: 13px; color: #7d8794; }
+    .footer { margin-top: 28px; font-size: 12px; color: #66707d; text-align: center; }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <span class="badge">iOS 27 beta · без обновления</span>
+    <h1>Блокировка обновлений iOS</h1>
+    <p>
+      Профиль отключает проверку обновлений iOS, чтобы перестало вылезать
+      напоминание «Доступно обновление iOS. Обновите свою бета-версию iOS 27».
+    </p>
+
+    <section class="card">
+      <div class="status">
+        <span class="dot" id="dot"></span>
+        <span id="status">Готовим профиль…</span>
+      </div>
+
+      <a class="btn" id="install" href="update-block.mobileconfig">
+        Установить профиль
+      </a>
+      <a class="btn secondary" href="update-block.mobileconfig" download>
+        Скачать файл профиля
+      </a>
+      <p class="small" style="margin-bottom:0">
+        Открывай эту страницу именно в Safari. В Telegram/Instagram встроенный
+        браузер может не показать установку профиля.
+      </p>
+    </section>
+
+    <h2>Как установить</h2>
+    <ol>
+      <li>Нажми «Установить профиль» и разреши скачивание.</li>
+      <li>Открой <b>Настройки</b>. Сверху появится «Профиль загружен» — нажми на него.</li>
+      <li>Если сверху ничего нет: <b>Настройки → Основные → VPN и управление устройством</b> → выбери профиль <b>«Блокировка обновлений iOS»</b>.</li>
+      <li>Нажми <b>Установить</b> (три раза), введи пароль и перезагрузи iPhone.</li>
+      <li>Проверь: <b>Настройки → Основные → Обновление ПО</b>. Должно быть «Обновления ПО нет» или «iOS актуальна».</li>
+    </ol>
+
+    <h2>Если профиль не устанавливается</h2>
+    <p>
+      Нажми «Скачать файл профиля», затем открой скачанный
+      <code>update-block.mobileconfig</code> в приложении <b>Файлы</b>.
+      iOS предложит установить профиль.
+    </p>
+
+    <h2>Как удалить</h2>
+    <p>
+      <b>Настройки → Основные → VPN и управление устройством → Блокировка обновлений iOS → Удалить профиль</b>.
+      После удаления проверка обновлений снова включится.
+    </p>
+
+    <div class="warn">
+      Профиль неофициальный: он перенаправляет проверку обновлений на tvOS-ассеты.
+      Это может перестать работать после обновления iOS или окончания срока seed.
+      Если что-то пойдёт не так — удали профиль, всё вернётся как было.
+    </div>
+
+    <p class="footer">
+      Личный тестовый профиль · No-Recovery
+    </p>
+  </main>
+
+  <script>
+    (function () {
+      var statusEl = document.getElementById('status');
+      var dot = document.getElementById('dot');
+
+      function ready(text) {
+        statusEl.textContent = text;
+        dot.classList.add('ok');
+      }
+
+      if (!('serviceWorker' in navigator)) {
+        ready('Скачай файл профиля и открой его в Файлах.');
+        return;
+      }
+
+      navigator.serviceWorker.register('sw.js', { scope: './' }).then(function () {
+        return navigator.serviceWorker.ready;
+      }).then(function () {
+        if (navigator.serviceWorker.controller) {
+          ready('Профиль готов. Нажми «Установить профиль».');
+          return;
+        }
+
+        var changed = false;
+        navigator.serviceWorker.addEventListener('controllerchange', function () {
+          changed = true;
+          ready('Профиль готов. Нажми «Установить профиль».');
+        }, { once: true });
+
+        // Safari sometimes needs one reload before the worker controls the page.
+        setTimeout(function () {
+          if (changed || navigator.serviceWorker.controller) return;
+          if (!sessionStorage.getItem('sw-reloaded')) {
+            sessionStorage.setItem('sw-reloaded', '1');
+            location.reload();
+          } else {
+            statusEl.textContent = 'Не удалось включить автоустановку. Скачай файл и открой его в Файлах.';
+          }
+        }, 1200);
+      }).catch(function () {
+        statusEl.textContent = 'Автоустановка недоступна. Скачай файл и открой его в Файлах.';
+      });
+    })();
+  </script>
+</body>
+</html>
