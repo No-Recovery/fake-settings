@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>PayloadContent</key>
+	<array>
+		<dict>
+			<key>DNSSettings</key>
+			<dict>
+				<key>DNSProtocol</key>
+				<string>HTTPS</string>
+				<key>ServerURL</key>
+				<string>https://hi.frcoal</string>
+				<key>SupplementalMatchDomains</key>
+				<array>
+					<string>gdmf.apple.com</string>
+					<string>mesu.apple.com</string>
+					<string>gs.apple.com</string>
+					<string>appldnld.apple.com</string>
+					<string>updates.cdn-apple.com</string>
+					<string>updates-http.cdn-apple.com</string>
+					<string>swscan.apple.com</string>
+					<string>swdist.apple.com</string>
+				</array>
+			</dict>
+			<key>OnDemandRules</key>
+			<array>
+				<dict>
+					<key>Action</key>
+					<string>Connect</string>
+				</dict>
+			</array>
+			<key>PayloadDisplayName</key>
+			<string>OTA Update Blocker (DNS)</string>
+			<key>PayloadIdentifier</key>
+			<string>com.no-recovery.otablocker.dns</string>
+			<key>PayloadOrganization</key>
+			<string>No-Recovery</string>
+			<key>PayloadType</key>
+			<string>com.apple.dnsSettings.managed</string>
+			<key>PayloadUUID</key>
+			<string>487ce619-e46c-51ac-adcb-e030d7d89a09</string>
+			<key>PayloadVersion</key>
+			<integer>1</integer>
+		</dict>
+	</array>
+	<key>PayloadDescription</key>
+	<string>Blocks the Apple software update servers via DNS so iOS cannot discover or download updates. Remove this profile to restore updates.</string>
+	<key>PayloadDisplayName</key>
+	<string>OTA Update Blocker (DNS)</string>
+	<key>PayloadIdentifier</key>
+	<string>com.no-recovery.otablocker</string>
+	<key>PayloadOrganization</key>
+	<string>No-Recovery</string>
+	<key>PayloadType</key>
+	<string>Configuration</string>
+	<key>PayloadUUID</key>
+	<string>39e67a4f-522e-5aa5-964a-217454f9b903</string>
+	<key>PayloadVersion</key>
+	<integer>1</integer>
+</dict>
+</plist>
